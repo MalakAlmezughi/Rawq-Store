@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سلة التسوق — رَوْق | RAWQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .cart-page-section { padding-block: 44px 74px; }
+    .cart-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .cart-page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      margin: 0;
+    }
+    .cart-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(320px, 0.92fr);
+      gap: 24px;
+      align-items: start;
+    }
+    .rawq-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .cart-items-list { display: flex; flex-direction: column; gap: 14px; }
+    .cart-item-card {
+      display: grid;
+      grid-template-columns: 102px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-tint) 100%);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .cart-item-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(122, 143, 106, 0.45);
+    }
+    .cart-item-img {
+      width: 102px;
+      height: 102px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+    .cart-item-title {
+      font-family: var(--font-display);
+      margin: 0 0 4px;
+      font-size: 1.12rem;
+    }
+    .cart-item-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .cart-item-meta strong { color: var(--text); font-weight: 600; }
+    .cart-item-actions {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cart-item-price {
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border: 1px solid rgba(122, 143, 106, 0.28);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .cart-item-controls { display: flex; align-items: center; gap: 8px; }
+    .btn-remove-soft {
+      border: 1px solid rgba(192, 74, 58, 0.28);
+      background: #FFF6F5;
+      color: var(--danger);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-remove-soft:hover { background: #FDE9E6; transform: translateY(-1px); }
+    .summary-sticky-panel { position: sticky; top: 92px; }
+    .summary-heading {
+      font-family: var(--font-display);
+      margin: 0 0 14px;
+      font-size: 1.24rem;
+    }
+    .checkout-fields { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+    .checkout-field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+    .checkout-field input,
+    .checkout-field textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+    .checkout-field input:focus,
+    .checkout-field textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    .submit-order-btn { width: 100%; margin-top: 16px; padding: 13px 20px; font-size: 1rem; }
+    .cart-empty-box {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--text-muted);
+    }
+    .cart-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-tint);
+      border: 1px solid rgba(122, 143, 106, 0.42);
+      color: var(--primary-dark);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 960px) {
+      .cart-layout { grid-template-columns: 1fr; }
+      .summary-sticky-panel { position: static; }
+    }
+    @media (max-width: 560px) {
+      .cart-item-card { grid-template-columns: 1fr; }
+      .cart-item-img { width: 100%; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="top-announcement" role="region" aria-label="التوصيل والتواصل">
+    <div class="container top-announcement-inner">
+      <a id="topWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="top-wa-right">
+        <svg class="top-phone-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+          <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"></path>
+        </svg>
+        <span id="topWhatsappDisplay">+218910000000</span>
+      </a>
+      <span class="top-delivery-left">متوفر توصيل لجميع المدن</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="الصفحة الرئيسية لرَوْق">
+        <img src="images/logo.png" alt="شعار رَوْق" class="logo-img">
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="custom.html">صمّم كوبك</a>
+        <a href="index.html#services">خدماتنا</a>
+        <a href="index.html#story">حكايتنا</a>
+        <a href="index.html#contact">تواصل معنا</a>
+        <a href="favorites.html" class="nav-icon-link nav-badge-link" aria-label="المفضلة">
+          <svg class="nav-stroke-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="nav-badge" id="favCountBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon-link nav-badge-link" aria-label="السلة" aria-current="page">
+          <svg class="nav-stroke-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="nav-badge" id="cartCountBadge">0</span>
+        </a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="cart-page-section">
+    <div class="container">
+      <div class="cart-top-bar">
+        <div>
+          <span class="section-tag">سلتك</span>
+          <h1 class="cart-page-title">سلة <span class="grad-text">التسوق</span></h1>
+        </div>
+        <a href="index.html#services" class="btn btn-outline">متابعة اختيار القطع</a>
+      </div>
+
+      <div class="cart-layout">
+        <section class="rawq-panel" aria-label="المنتجات المضافة">
+          <div id="cartItemsContainer" class="cart-items-list"></div>
+        </section>
+
+        <aside class="rawq-panel summary-sticky-panel" aria-label="إتمام الطلب">
+          <h2 class="summary-heading">ملخص الطلب وبيانات الزبون</h2>
+
+          <div class="price-row"><span>عدد القطع</span><strong id="cartCount">0</strong></div>
+          <div class="price-divider"></div>
+          <div class="price-row price-total-row"><span>الإجمالي</span><strong id="cartTotal">0 د.ل</strong></div>
+          <div class="deposit-note">
+            <span>العربون المطلوب (50%)</span>
+            <strong id="cartDeposit">0 د.ل</strong>
+          </div>
+
+          <form id="checkoutForm" class="checkout-fields">
+            <div class="checkout-field">
+              <label for="customerName">الاسم الكامل *</label>
+              <input type="text" id="customerName" required placeholder="اكتب اسمك">
+            </div>
+            <div class="checkout-field">
+              <label for="customerPhone">رقم الهاتف / واتساب *</label>
+              <input type="tel" id="customerPhone" required placeholder="09xxxxxxxx">
+            </div>
+            <div class="checkout-field">
+              <label for="customerCity">المدينة / المنطقة</label>
+              <input type="text" id="customerCity" placeholder="طرابلس — أبوسليم">
+            </div>
+            <div class="checkout-field">
+              <label for="orderNotes">ملاحظات التسليم أو التغليف</label>
+              <textarea id="orderNotes" rows="2" placeholder="أي تفاصيل إضافية..."></textarea>
+            </div>
+
+            <button type="submit" id="submitOrderBtn" class="btn btn-primary submit-order-btn">
+              تأكيد وإرسال الطلب
+            </button>
+          </form>
+
+          <div id="orderStatus" class="cart-feedback" hidden></div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="logo">
+          <img src="images/logo.png" alt="شعار رَوْق" class="logo-img">
+        </a>
+        <p class="footer-tagline">أكواب سيراميك وصواني منقوشة بالليزر بلمسة دافئة ومريحة للعين.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">روابط سريعة</h3>
+        <nav class="footer-links" aria-label="روابط سريعة">
+          <a href="index.html">الرئيسية</a>
+          <a href="custom.html">صمّم كوبك</a>
+          <a href="index.html#services">خدماتنا</a>
+          <a href="index.html#story">حكايتنا</a>
+          <a href="favorites.html">المفضلة</a>
+          <a href="cart.html">السلة</a>
+        </nav>
+      </div>
+
+      <div class="footer-col footer-social-col">
+        <h3 class="footer-heading">تواصل معنا</h3>
+        <div class="social-filled-links" aria-label="حسابات التواصل الاجتماعي">
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-filled-btn" aria-label="فيسبوك" title="فيسبوك">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M15 3h4a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2.5a1.5 1.5 0 0 0-1.5 1.5V12h3.5a1 1 0 0 1 .97 1.24l-.75 3a1 1 0 0 1-.97.76H15v4a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-4H8a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1h2V9.5A5.5 5.5 0 0 1 15.5 4H15V3z"></path>
+            </svg>
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-filled-btn" aria-label="إنستغرام" title="إنستغرام">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path>
+            </svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-filled-btn" aria-label="تيك توك" title="تيك توك">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.4-1.48z"></path>
+            </svg>
+          </a>
+          <a id="footerWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="social-filled-btn" aria-label="واتساب" title="واتساب">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.02c-.24.68-1.42 1.3-1.95 1.38-.52.08-1.18.12-1.9-.11-.44-.14-1-.32-1.72-.64-3.03-1.31-5.01-4.35-5.16-4.55-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41 0 .59.01.19.01.44-.07.69.53.25.61.85 2.08.93 2.23.08.15.13.33.03.53-.1.2-.15.33-.3.51-.15.18-.31.4-.45.54-.15.15-.31.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.12 1.35 2.42 1.5.3.15.48.13.66-.08.18-.2.76-.88.96-1.19.2-.3.41-.25.68-.15.28.1 1.77.83 2.07.98.3.15.5.23.58.36.08.13.08.76-.16 1.44z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="copyright">© <span id="year"></span> رَوْق. جميع الحقوق محفوظة.</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const CART_KEY = 'rawq_cart_v1';
+      const $ = (id) => document.getElementById(id);
+
+      function loadCart() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCart(items) {
+        localStorage.setItem(CART_KEY, JSON.stringify(items));
+        if (window.RawqCommon && typeof window.RawqCommon.updateBadges === 'function') {
+          window.RawqCommon.updateBadges();
+        }
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function unitPrice(item) {
+        if (item.unitPrice != null) return Number(item.unitPrice);
+        if (item.unit_price != null) return Number(item.unit_price);
+        return Number(item.basePrice || item.base_price || 0) + Number(item.addonsPrice || item.addons_cost || 0);
+      }
+
+      function itemQty(item) {
+        return Math.max(1, Number(item.quantity ?? item.qty ?? 1));
+      }
+
+      function formatAddons(item) {
+        if (Array.isArray(item.addons) && item.addons.length) {
+          return item.addons.map((a) => `${a.label}${a.text ? ` (${a.text})` : ''}`).join('، ');
+        }
+        if (item.mugs && typeof item.mugs === 'object') {
+          const parts = [];
+          Object.values(item.mugs).forEach((m) => {
+            if (m && m.mainText) parts.push(`نص: ${m.mainText}`);
+            if (m && m.addons) {
+              Object.entries(m.addons).forEach(([k, v]) => {
+                if (v && v.enabled) parts.push(`${k}${v.text ? ` (${v.text})` : ''}`);
+              });
+            }
+          });
+          return parts.join(' • ');
+        }
+        return '';
+      }
+
+      function renderCart() {
+        const items = loadCart();
+        const container = $('cartItemsContainer');
+
+        if (!items.length) {
+          container.innerHTML = `
+            <div class="cart-empty-box">
+              <p>السلة فارغة حالياً.</p>
+              <a href="customize.html?product=graduation_mug" class="btn btn-primary">ابدأ بتخصيص منتج</a>
+            </div>
+          `;
+          $('cartCount').textContent = '0';
+          $('cartTotal').textContent = '0 د.ل';
+          $('cartDeposit').textContent = '0 د.ل';
+          return;
+        }
+
+        container.innerHTML = items.map((item, idx) => {
+          const qty = itemQty(item);
+          const lineTotal = unitPrice(item) * qty;
+          const title = item.productName || item.title || 'منتج رَوْق';
+          const img = (Array.isArray(item.images) && item.images[0]) || item.image || 'images/placeholder.jpg';
+          const color = item.color || '—';
+          const details = formatAddons(item);
+
+          return `
+            <article class="cart-item-card">
+              <img src="${esc(img)}" alt="${esc(title)}" class="cart-item-img" onerror="this.onerror=null;this.src='images/placeholder.jpg';">
+              <div>
+                <h3 class="cart-item-title">${esc(title)}</h3>
+                <p class="cart-item-meta">
+                  اللون: <strong>${esc(color)}</strong>
+                  ${item.custom_logo_name ? ` • شعار مرفوع: <strong>${esc(item.custom_logo_name)}</strong>` : ''}
+                  ${details ? `<br>التفاصيل: <strong>${esc(details)}</strong>` : ''}
+                  ${item.notes ? `<br>ملاحظات: ${esc(item.notes)}` : ''}
+                </p>
+                <div class="cart-item-actions">
+                  <span class="cart-item-price">${lineTotal} د.ل</span>
+                  <div class="cart-item-controls">
+                    <div class="qty-stepper" dir="ltr">
+                      <button type="button" data-action="dec" data-idx="${idx}" aria-label="إنقاص">−</button>
+                      <input type="text" readonly value="${qty}" aria-label="الكمية">
+                      <button type="button" data-action="inc" data-idx="${idx}" aria-label="زيادة">+</button>
+                    </div>
+                    <button type="button" class="btn-remove-soft" data-action="remove" data-idx="${idx}">حذف</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        const totalQty = items.reduce((s, it) => s + itemQty(it), 0);
+        const totalPrice = items.reduce((s, it) => s + unitPrice(it) * itemQty(it), 0);
+        const deposit = (totalPrice * 0.5).toFixed(2);
+
+        $('cartCount').textContent = String(totalQty);
+        $('cartTotal').textContent = `${totalPrice} د.ل`;
+        $('cartDeposit').textContent = `${deposit} د.ل`;
+      }
+
+      function buildWhatsappMessage(items, customer, orderId) {
+        const totalPrice = items.reduce((s, it) => s + unitPrice(it) * itemQty(it), 0);
+        const deposit = (totalPrice * 0.5).toFixed(2);
+        const lines = [
+          'مرحباً رَوْق، تم تأكيد طلب جديد:',
+          orderId ? `• رقم الطلب: ${orderId}` : '',
+          `• الاسم: ${customer.name}`,
+          `• الهاتف: ${customer.phone}`,
+          customer.city ? `• المدينة: ${customer.city}` : '',
+          '• المنتجات:',
+        ].filter(Boolean);
+
+        items.forEach((it, i) => {
+          const title = it.productName || it.title || 'منتج';
+          lines.push(`  ${i + 1}) ${title} × ${itemQty(it)} (${it.color || '—'})`);
+        });
+
+        lines.push(`• الإجمالي: ${totalPrice} د.ل (العربون 50%: ${deposit} د.ل)`);
+        if (customer.notes) lines.push(`• ملاحظات: ${customer.notes}`);
+        return lines.join('\n');
+      }
+
+      function showStatus(msg) {
+        const el = $('orderStatus');
+        el.textContent = msg;
+        el.hidden = false;
+      }
+
+      $('cartItemsContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-idx'));
+        const action = btn.getAttribute('data-action');
+        const items = loadCart();
+        if (!items[idx]) return;
+
+        if (action === 'inc') {
+          items[idx].quantity = Math.min(99, itemQty(items[idx]) + 1);
+          items[idx].qty = items[idx].quantity;
+        } else if (action === 'dec') {
+          items[idx].quantity = Math.max(1, itemQty(items[idx]) - 1);
+          items[idx].qty = items[idx].quantity;
+        } else if (action === 'remove') {
+          items.splice(idx, 1);
+        }
+
+        saveCart(items);
+        renderCart();
+      });
+
+      $('checkoutForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const items = loadCart();
+        if (!items.length) {
+          showStatus('السلة فارغة، أضف منتجاً أولاً.');
+          return;
+        }
+
+        const btn = $('submitOrderBtn');
+        btn.disabled = true;
+
+        const customer = {
+          name: $('customerName').value.trim(),
+          phone: $('customerPhone').value.trim(),
+          city: $('customerCity').value.trim(),
+          notes: $('orderNotes').value.trim(),
+        };
+
+        const totalPrice = items.reduce((s, it) => s + unitPrice(it) * itemQty(it), 0);
+        const deposit = Number((totalPrice * 0.5).toFixed(2));
+
+        const payload = {
+          customer,
+          items: items.map(({ custom_logo_data_url, ...rest }) => rest),
+          total_price: totalPrice,
+          deposit_50: deposit,
+        };
+
+        let orderId = '';
+        try {
+          const res = await fetch('/api/orders', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error(data.error || 'تعذر حفظ الطلب في الداشبورد');
+          orderId = data.id || data.orderId || '';
+        } catch (err) {
+          showStatus(`تنبيه: ${err.message} — سنحاول فتح واتساب لإتمام الطلب.`);
+        }
+
+        const cfg = (window.RawqCommon && await window.RawqCommon.fetchConfig()) || {};
+const cleanPhone = String(phoneNumber || '218946826977').replace(/\D/g, '');
+        const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(buildWhatsappMessage(items, customer, orderId))}`;
+
+        saveCart([]);
+        renderCart();
+        showStatus(orderId ? `تم إرسال الطلب للداشبورد (#${orderId}) وجاري فتح واتساب...` : 'جاري فتح واتساب لإرسال الطلب...');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+        btn.disabled = false;
+      });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>

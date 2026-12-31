@@ -1,0 +1,79 @@
+### 1) ✅ طلب صحيح — تصميم «نحن» + إضافتان
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+"customer_name": "سارة أحمد",
+"whatsapp": "091 234 5678",
+"design_id": 1,
+"mug_color": "white",
+"personalization_data": { "names": "علي و سارة", "date": "2026-12-01" },
+"engraving_addon_ids": [1, 3],
+"notes": "هدية ذكرى زواج"
+}
+
+
+### 2) ✅ طلب صحيح — تصميم خاص
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+"customer_name": "ريم",
+"whatsapp": "+218 92 111 2233",
+"custom_description": "كوب عليه رسمة قطة نائمة فوق كتاب، وتحتها اسمي",
+"mug_color": "olive",
+"personalization_data": { "names": "ريم" },
+"engraving_addon_ids": [4]
+}
+
+
+### 3) ❌ بيانات كلها خاطئة
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+"customer_name": "س",
+"whatsapp": "abc",
+"mug_color": "pink"
+}
+
+
+### 4) ❌ تصميم مخفي («شتاء»)
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+"customer_name": "خالد",
+"whatsapp": "0913334444",
+"design_id": 5,
+"mug_color": "white"
+}
+
+
+### 5) ❌ إضافة غير مسموحة + حقل إجباري ناقص
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+"customer_name": "خالد",
+"whatsapp": "0913334444",
+"design_id": 1,
+"mug_color": "black",
+"engraving_addon_ids": [4]
+}
+
+
+### 6) 🕵️ محاولة غش: الزبون يرسل السعر بنفسه + رقم بأرقام عربية
+POST http://localhost:3000/api/orders
+Content-Type: application/json
+
+{
+"customer_name": "زبون ذكي",
+"whatsapp": "٠٩١٢٣٤٥٦٧٨",
+"design_id": 1,
+"mug_color": "beige",
+"personalization_data": { "names": "أنا" },
+"engraving_addon_ids": [1, 3],
+"total_price": 1,
+"deposit_amount": 0
+}

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>صمّم كوبك — رَوْق للنقش بالليزر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;600;700&family=El+Messiri:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">انتقل إلى المحتوى الرئيسي</a>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <div class="top-announcement" role="region" aria-label="التوصيل والتواصل">
+    <div class="container top-announcement-inner">
+      <a id="topWhatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="top-wa-right">
+        <span id="topWhatsappDisplay">+218910000000</span>
+        <svg class="top-phone-stroke" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </a>
+      <span class="top-delivery-left">متوفر توصيل لجميع المدن</span>
+    </div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="رَوْق — الرئيسية">
+        <img src="images/logo.png" alt="شعار رَوْق" class="logo-img">
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="custom.html" aria-current="page">صمّم كوبك</a>
+        <a href="index.html#services">خدماتنا</a>
+        <a href="index.html#story">حكايتنا</a>
+        <a href="index.html#contact">تواصل معنا</a>
+        <a href="favorites.html" class="nav-icon-link nav-badge-link" aria-label="المفضلة">
+          <svg class="nav-stroke-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="nav-badge" id="favCountBadge">0</span>
+        </a>
+        <a href="cart.html" class="nav-icon-link nav-badge-link" aria-label="السلة">
+          <svg class="nav-stroke-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="nav-badge" id="cartCountBadge">0</span>
+        </a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="القائمة" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="custom-hero-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="مسار الصفحة">
+          <a href="index.html">الرئيسية</a>
+          <span aria-hidden="true">/</span>
+          <span>صمّم كوبك</span>
+        </nav>
+        <div class="section-head custom-page-head">
+          <span class="section-tag">تصميم مخصص بالليزر</span>
+          <h1>صمّم <span class="grad-text">قطعتك الخاصة</span> خطوة بخطوة</h1>
+          <p>اختر شكل الكوب ولونه، اكتب عبارتك أو أضف شعارك، وعاين النتيجة مباشرة قبل إضافتها للسلة أو حجزها.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section custom-builder-section">
+      <div class="container custom-layout">
+        <!-- عمود المعاينة الحية وملخص السعر -->
+        <aside class="custom-preview-col" aria-label="معاينة الكوب والسعر">
+          <div class="preview-card">
+            <div class="preview-stage" id="previewStage">
+              <span class="preview-badge" id="previewModelBadge">كوب سيراميك كلاسيكي</span>
+
+              <div class="mug-visual-wrap">
+                <svg class="mug-mockup-svg" id="mugMockupSvg" viewBox="0 0 320 260" role="img" aria-label="معاينة شكل ولون الكوب">
+                  <defs>
+                    <linearGradient id="mugBodyGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" id="mugStopLeft" stop-color="#EFEAE1" />
+                      <stop offset="55%" id="mugStopCenter" stop-color="#FAF7F2" />
+                      <stop offset="100%" id="mugStopRight" stop-color="#DFD7C8" />
+                    </linearGradient>
+                    <filter id="mugShadow" x="-15%" y="-10%" width="130%" height="130%">
+                      <feDropShadow dx="0" dy="14" stdDeviation="10" flood-color="#2A2C27" flood-opacity="0.14" />
+                    </filter>
+                  </defs>
+
+                  <!-- الصينية السفلية (تظهر فقط عند اختيار طقم كوب وصينية) -->
+                  <g id="saucerGroup" style="display: none;">
+                    <ellipse cx="148" cy="222" rx="112" ry="18" fill="url(#mugBodyGrad)" stroke="rgba(42,44,39,0.14)" stroke-width="1.5" />
+                    <ellipse cx="148" cy="219" rx="76" ry="10" fill="none" stroke="rgba(42,44,39,0.12)" stroke-width="1.2" />
+                  </g>
+
+                  <!-- يد الكوب -->
+                  <path id="mugHandlePath" d="M214 82 C258 82, 262 172, 214 172" fill="none" stroke="#E5DEC9" stroke-width="18" stroke-linecap="round" filter="url(#mugShadow)" />
+                  <path id="mugHandleInner" d="M214 82 C258 82, 262 172, 214 172" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="5" stroke-linecap="round" />
+
+                  <!-- جسم الكوب -->
+                  <path id="mugBodyPath" d="M78 58 L218 58 L212 186 C210 204, 194 214, 148 214 C102 214, 86 204, 84 186 Z" fill="url(#mugBodyGrad)" stroke="rgba(42,44,39,0.12)" stroke-width="1.5" filter="url(#mugShadow)" />
+
+                  <!-- فوهة الكوب العلوية -->
+                  <ellipse cx="148" cy="58" rx="70" ry="13" fill="#EAE3D5" stroke="rgba(42,44,39,0.14)" stroke-width="1.4" />
+                  <ellipse id="mugInnerRim" cx="148" cy="59" rx="62" ry="9" fill="#D5CCB9" />
+
+                  <!-- معاينة نقش داخلي صغير عند تفعيله -->
+                  <text id="innerEngravingHint" x="148" y="62" text-anchor="middle" font-size="8.5" fill="#6F6558" opacity="0" font-weight="600">✦ نقش داخلي</text>
+                </svg>
+
+                <!-- طبقة النص المنقوش الحية -->
+                <div class="engraving-overlay" id="engravingOverlay">
+                  <span class="engraving-preview-text font-messiri" id="engravingPreviewText">رَوْق</span>
+                  <span class="engraving-logo-chip" id="engravingLogoChip" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                      <polyline points="21 15 16 10 5 21"></polyline>
+                    </svg>
+                    <span id="engravingLogoName">شعار مرفق</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="preview-pills" id="previewPills">
+                <span class="preview-pill" id="pillColor">اللون: أبيض كريمي</span>
+                <span class="preview-pill" id="pillFont">الخط: المسيري</span>
+              </div>
+            </div>
+
+            <!-- بطاقة ملخص التسعير الفوري -->
+            <div class="price-summary-box" aria-live="polite">
+              <div class="price-row">
+                <span>السعر الأساسي للقطعة</span>
+                <strong id="summaryBasePrice">35 د.ل</strong>
+              </div>
+              <div class="price-row" id="summaryExtrasRow">
+                <span>الإضافات المختارة</span>
+                <strong id="summaryExtrasPrice">0 د.ل</strong>
+              </div>
+              <div class="price-row">
+                <span>الكمية</span>
+                <strong id="summaryQty">1 قطعة</strong>
+              </div>
+              <div class="price-divider"></div>
+              <div class="price-row price-total-row">
+                <span>الإجمالي الكلي</span>
+                <strong class="grad-text" id="summaryTotalPrice">35 د.ل</strong>
+              </div>
+              <div class="deposit-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>قيمة العربون لتأكيد الطلب (50%): <strong id="summaryDepositPrice">17.50 د.ل</strong></span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- عمود خطوات التخصيص والطلب -->
+        <form class="custom-form-col" id="customMugForm" novalidate>
+          <!-- 1. اختيار نوع القطعة -->
+          <div class="builder-card">
+            <div class="builder-step-head">
+              <span class="step-num">01</span>
+              <div>
+                <h2>اختيار نوع القطعة</h2>
+                <p>حدّد القالب الأساسي الذي ترغب بنقشه بالليزر.</p>
+              </div>
+            </div>
+
+            <div class="option-cards-grid" role="radiogroup" aria-label="نوع القطعة">
+              <label class="choice-card is-selected">
+                <input type="radio" name="mugModel" value="classic" data-price="35" data-label="كوب سيراميك كلاسيكي" checked>
+                <span class="choice-card-title">كوب سيراميك كلاسيكي</span>
+                <span class="choice-card-desc">سعة 300 مل — مثالي للقهوة اليومية</span>
+                <span class="choice-card-price">35 د.ل</span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="mugModel" value="tall" data-price="42" data-label="كوب سيراميك طويل">
+                <span class="choice-card-title">كوب سيراميك طويل</span>
+                <span class="choice-card-desc">سعة 400 مل — تصميم أنيق وعصري</span>
+                <span class="choice-card-price">42 د.ل</span>
+              </label>
+
+              <label class="choice-card">
+                <input type="radio" name="mugModel" value="set" data-price="65" data-label="طقم كوب وصينية تقديم">
+                <span class="choice-card-title">طقم كوب وصينية تقديم</span>
+                <span class="choice-card-desc">كوب 280 مل مع صينية سيراميك منقوشة</span>
+                <span class="choice-card-price">65 د.ل</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 2. اختيار اللون -->
+          <div class="builder-card">
+            <div class="builder-step-head">
+              <span class="step-num">02</span>
+              <div>
+                <h2>لون السيراميك</h2>
+                <p>اختر الدرجة اللونية المفضلة لديك.</p>
+              </div>
+            </div>
+
+            <div class="color-swatches-grid" role="radiogroup" aria-label="لون الكوب">
+              <label class="color-swatch-item is-selected">
+                <input type="radio" name="mugColor" value="cream" data-name="أبيض كريمي" data-left="#EDE7DC" data-center="#FAF7F2" data-right="#DDD4C3" data-handle="#E3DAC8" data-rim="#D3C9B6" data-ink="#5A4E3F" checked>
+                <span class="swatch-circle" style="background: #FAF7F2;"></span>
+                <span class="swatch-name">أبيض كريمي</span>
+              </label>
+
+              <label class="color-swatch-item">
+                <input type="radio" name="mugColor" value="olive" data-name="أخضر زيتوني" data-left="#6D805E" data-center="#859975" data-right="#596B4B" data-handle="#778A68" data-rim="#4F6042" data-ink="#F5F2EB">
+                <span class="swatch-circle" style="background: #7A8F6A;"></span>
+                <span class="swatch-name">أخضر زيتوني</span>
+              </label>
+
+              <label class="color-swatch-item">
+                <input type="radio" name="mugColor" value="sand" data-name="بيج رملي دافئ" data-left="#D3BEA3" data-center="#E5D3BC" data-right="#C2AB8E" data-handle="#D7C3A9" data-rim="#B69E80" data-ink="#4A3E31">
+                <span class="swatch-circle" style="background: #DFCBB2;"></span>
+                <span class="swatch-name">بيج رملي</span>
+              </label>
+
+              <label class="color-swatch-item">
+                <input type="radio" name="mugColor" value="terracotta" data-name="طيني دافئ" data-left="#B87D63" data-center="#CC9278" data-right="#9F664D" data-handle="#BD8167" data-rim="#8E5840" data-ink="#FAF5EE">
+                <span class="swatch-circle" style="background: #C4896F;"></span>
+                <span class="swatch-name">طيني دافئ</span>
+              </label>
+
+              <label class="color-swatch-item">
+                <input type="radio" name="mugColor" value="charcoal" data-name="فحمي مطفي" data-left="#343732" data-center="#464A43" data-right="#262924" data-handle="#393C37" data-rim="#1F211D" data-ink="#E8DFD1">
+                <span class="swatch-circle" style="background: #3B3E38;"></span>
+                <span class="swatch-name">فحمي مطفي</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 3. تفاصيل النقش بالليزر -->
+          <div class="builder-card">
+            <div class="builder-step-head">
+              <span class="step-num">03</span>
+              <div>
+                <h2>تفاصيل النقش بالليزر</h2>
+                <p>اكتب الاسم أو العبارة أو التاريخ، واختر الخط المناسب.</p>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-field form-field-full">
+                <div class="label-with-counter">
+                  <label for="engravingText">النص المطلوب نقشه</label>
+                  <span class="char-counter" id="charCounter">4 / 35</span>
+                </div>
+                <input type="text" id="engravingText" name="engravingText" maxlength="35" value="رَوْق" placeholder="مثال: قهوة الصباح، أو اسم من تحب..." autocomplete="off">
+              </div>
+
+              <div class="form-field">
+                <label for="engravingFont">نوع الخط العربي</label>
+                <select id="engravingFont" name="engravingFont">
+                  <option value="font-messiri" data-label="المسيري (زخرفي ناعم)" selected>المسيري (زخرفي ناعم)</option>
+                  <option value="font-amiri" data-label="الأميري (كلاسيكي أصيل)">الأميري (كلاسيكي أصيل)</option>
+                  <option value="font-cairo" data-label="كايرو (عصري واضح)">كايرو (عصري واضح)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="engravingLogo">رفع شعار أو رسمة (اختياري)</label>
+                <label class="file-upload-box" for="engravingLogo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span id="logoFileLabel">اختر صورة PNG أو JPG</span>
+                  <input type="file" id="engravingLogo" name="engravingLogo" accept="image/*" class="sr-only-input">
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. أماكن نقش وإضافات اختيارية -->
+          <div class="builder-card">
+            <div class="builder-step-head">
+              <span class="step-num">04</span>
+              <div>
+                <h2>إضافات ولمسات خاصة</h2>
+                <p>خصّص قطعتك أكثر بإضافة نقش إضافي أو تغليف جاهز للإهداء.</p>
+              </div>
+            </div>
+
+            <div class="addons-list">
+              <label class="addon-check-item">
+                <input type="checkbox" name="addonInner" value="inner" data-price="8" data-label="نقش عبارة صغيرة داخل الكوب">
+                <span class="addon-check-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="addon-info">
+                  <strong>نقش عبارة صغيرة داخل حافة الكوب</strong>
+                  <small>تظهر عند ارتشاف القهوة</small>
+                </span>
+                <span class="addon-price">+ 8 د.ل</span>
+              </label>
+
+              <label class="addon-check-item">
+                <input type="checkbox" name="addonBack" value="back" data-price="10" data-label="نقش إضافي على الجهة المقابلة">
+                <span class="addon-check-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="addon-info">
+                  <strong>نقش إضافي على الجهة المقابلة</strong>
+                  <small>تاريخ مميز أو رمز صغير في الخلف</small>
+                </span>
+                <span class="addon-price">+ 10 د.ل</span>
+              </label>
+
+              <label class="addon-check-item">
+                <input type="checkbox" name="addonGiftBox" value="giftbox" data-price="7" data-label="تغليف هدايا فاخر مع بطاقة">
+                <span class="addon-check-box" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span class="addon-info">
+                  <strong>صندوق تغليف هدايا فاخر مع بطاقة إهداء</strong>
+                  <small>جاهز للتقديم مباشرة</small>
+                </span>
+                <span class="addon-price">+ 7 د.ل</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 5. ملاحظات، الكمية، وأزرار الإجراء -->
+          <div class="builder-card">
+            <div class="builder-step-head">
+              <span class="step-num">05</span>
+              <div>
+                <h2>الكمية والملاحظات وإتمام الاختيار</h2>
+                <p>أضف قطعتك للسلة لمتابعة التسوق أو احجزها فوراً عبر واتساب.</p>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="orderNotes">ملاحظات إضافية للتنفيذ (اختياري)</label>
+              <textarea id="orderNotes" name="orderNotes" rows="2" placeholder="أي تفاصيل حول موقع النقش أو نص بطاقة الإهداء..."></textarea>
+            </div>
+
+            <div class="qty-and-actions">
+              <div class="qty-control-wrap">
+                <span class="qty-label">الكمية:</span>
+                <div class="qty-stepper" role="group" aria-label="تحديد الكمية">
+                  <button type="button" id="qtyMinusBtn" aria-label="تقليل الكمية">−</button>
+                  <input type="number" id="mugQtyInput" value="1" min="1" max="50" aria-label="عدد القطع">
+                  <button type="button" id="qtyPlusBtn" aria-label="زيادة الكمية">+</button>
+                </div>
+              </div>
+
+              <div class="builder-cta-buttons">
+                <button type="button" id="addToCartBtn" class="btn btn-primary btn-lg">
+                  <svg class="btn-stroke-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                  </svg>
+                  <span>إضافة إلى السلة</span>
+                </button>
+
+                <button type="button" id="bookNowWhatsappBtn" class="btn btn-outline btn-lg">
+                  <svg class="btn-stroke-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                  </svg>
+                  <span>حجز مباشر عبر واتساب</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- إشعار تأكيد الإضافة للسلة -->
+            <div class="cart-feedback-banner" id="cartFeedbackBanner" role="status" hidden>
+              <div class="feedback-text">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+                <span>تمت إضافة تصميمك المخصص إلى السلة بنجاح!</span>
+              </div>
+              <a href="cart.html" class="btn btn-primary btn-sm">عرض السلة وإتمام الطلب ←</a>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="logo" aria-label="رَوْق — الرئيسية">
+          <img src="images/logo.png" alt="شعار رَوْق" class="logo-img">
+        </a>
+        <p class="footer-tagline">أكواب سيراميك وصواني منقوشة بالليزر بلمسة دافئة ومريحة للعين.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-heading">روابط سريعة</h3>
+        <nav class="footer-links" aria-label="روابط سريعة">
+          <a href="index.html">الرئيسية</a>
+          <a href="custom.html">صمّم كوبك</a>
+          <a href="index.html#services">خدماتنا</a>
+          <a href="index.html#story">حكايتنا</a>
+          <a href="favorites.html">المفضلة</a>
+          <a href="cart.html">السلة</a>
+        </nav>
+      </div>
+
+      <div class="footer-col footer-social-col">
